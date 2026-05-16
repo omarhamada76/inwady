@@ -7,6 +7,9 @@ import 'package:intl/intl.dart';
 import '../../bloc/progress_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'titration_schedule_page.dart';
+import 'side_effects_log_page.dart';
 
 class ProgressPage extends StatelessWidget {
   const ProgressPage({super.key});
@@ -40,6 +43,8 @@ class ProgressPage extends StatelessWidget {
                           _buildHeader(context),
                           SizedBox(height: 24.h),
                           _buildWeightChart(state.weights),
+                          SizedBox(height: 24.h),
+                          _buildQuickActions(context),
                           SizedBox(height: 24.h),
                           _buildMilestones(),
                           SizedBox(height: 24.h),
@@ -330,6 +335,120 @@ class ProgressPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildQuickActions(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "أدوات المتابعة السريرية",
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18.sp, color: AppColors.primary),
+        ),
+        SizedBox(height: 16.h),
+        Row(
+          children: [
+            Expanded(
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const TitrationSchedulePage()),
+                  );
+                },
+                child: Container(
+                  padding: EdgeInsets.all(16.w),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(24.r),
+                    border: Border.all(color: AppColors.primary.withValues(alpha: 0.08)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.02),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(8.w),
+                        decoration: BoxDecoration(
+                          color: AppColors.primary.withValues(alpha: 0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(LucideIcons.trendingUp, color: AppColors.primary, size: 20.sp),
+                      ),
+                      SizedBox(height: 12.h),
+                      Text(
+                        "جدول التدرج للجرعات",
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp, color: AppColors.textPrimary),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        "خطة رفع وتركيز الجرعات",
+                        style: TextStyle(color: AppColors.textSecondary, fontSize: 11.sp),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: 16.w),
+            Expanded(
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const SideEffectsLogPage()),
+                  );
+                },
+                child: Container(
+                  padding: EdgeInsets.all(16.w),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(24.r),
+                    border: Border.all(color: AppColors.primary.withValues(alpha: 0.08)),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.02),
+                        blurRadius: 10,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(8.w),
+                        decoration: BoxDecoration(
+                          color: AppColors.clinicalEmerald.withValues(alpha: 0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(LucideIcons.frown, color: AppColors.clinicalEmerald, size: 20.sp),
+                      ),
+                      SizedBox(height: 12.h),
+                      Text(
+                        "مراقب الأعراض الجانبية",
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp, color: AppColors.textPrimary),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        "تسجيل الغثيان والأعراض فوراً",
+                        style: TextStyle(color: AppColors.textSecondary, fontSize: 11.sp),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

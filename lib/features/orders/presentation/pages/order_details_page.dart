@@ -38,6 +38,8 @@ class OrderDetailsPage extends StatelessWidget {
                     SizedBox(height: 24.h),
                     _buildItemsCard(),
                     SizedBox(height: 24.h),
+                    _buildColdChainCard(),
+                    SizedBox(height: 24.h),
                     _buildDeliveryCard(),
                     SizedBox(height: 24.h),
                     _buildSummaryCard(),
@@ -317,6 +319,180 @@ class OrderDetailsPage extends StatelessWidget {
           Text(
             "تحتاج مساعدة بخصوص هذا الطلب؟",
             style: TextStyle(color: AppColors.primary, fontSize: 14.sp, fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildColdChainCard() {
+    return GlassCard(
+      padding: EdgeInsets.all(20.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: EdgeInsets.all(8.w),
+                decoration: const BoxDecoration(
+                  color: AppColors.coolingIce,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(Icons.ac_unit_rounded, color: AppColors.coolingText, size: 20.sp),
+              ),
+              SizedBox(width: 12.w),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "مراقبة الشحن المبرد",
+                    style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                  ),
+                  Text(
+                    "حالة تبريد الدواء النشطة (٢°م - ٨°م)",
+                    style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+                  ),
+                ],
+              ),
+              const Spacer(),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: AppColors.clinicalMint,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Text(
+                  "آمن وفعال",
+                  style: TextStyle(color: AppColors.clinicalEmerald, fontSize: 11.sp, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 20.h),
+          Container(
+            padding: EdgeInsets.all(16.w),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [AppColors.coolingIce, Colors.white],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(color: AppColors.coolingBlue.withValues(alpha: 0.15)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "درجة الحرارة الحالية",
+                        style: TextStyle(fontSize: 12.sp, color: AppColors.coolingText, fontWeight: FontWeight.w500),
+                      ),
+                      SizedBox(height: 4.h),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.baseline,
+                        textBaseline: TextBaseline.alphabetic,
+                        children: [
+                          Text(
+                            "٤.٥°",
+                            style: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.w900, color: AppColors.coolingText),
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            "مئوية",
+                            style: TextStyle(fontSize: 14.sp, color: AppColors.coolingText, fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  width: 1.w,
+                  height: 60.h,
+                  color: AppColors.coolingBlue.withValues(alpha: 0.2),
+                ),
+                SizedBox(width: 20.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "حالة الصندوق الذكي",
+                        style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+                      ),
+                      SizedBox(height: 8.h),
+                      Row(
+                        children: [
+                          Icon(LucideIcons.shieldCheck, color: AppColors.clinicalEmerald, size: 16.sp),
+                          SizedBox(width: 6.w),
+                          Text(
+                            "محمي بالكامل",
+                            style: TextStyle(fontSize: 13.sp, color: AppColors.textPrimary, fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 4.h),
+                      Row(
+                        children: [
+                          Icon(LucideIcons.batteryCharging, color: AppColors.clinicalEmerald, size: 16.sp),
+                          SizedBox(width: 6.w),
+                          Text(
+                            "البطارية: ٩٤٪",
+                            style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: 20.h),
+          Text(
+            "سجل حرارة الرحلة (تحديث مباشر)",
+            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+          ),
+          SizedBox(height: 12.h),
+          _buildTemperatureLogItem("١١:٤٥ ص (عند التوصيل)", "٤.٥°م", "مستقر", true),
+          _buildTemperatureLogItem("١٠:٣٠ ص (أثناء الترانزيت)", "٤.٣°م", "مستقر", false),
+          _buildTemperatureLogItem("٠٩:٠٠ ص (عند الخروج للتوصيل)", "٤.١°م", "مستقر", false, isLast: true),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTemperatureLogItem(String time, String temp, String status, bool isActive, {bool isLast = false}) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: isLast ? 0 : 8.h),
+      child: Row(
+        children: [
+          Container(
+            width: 8.w,
+            height: 8.w,
+            decoration: BoxDecoration(
+              color: isActive ? AppColors.coolingBlue : Colors.grey[300],
+              shape: BoxShape.circle,
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Text(
+            time,
+            style: TextStyle(fontSize: 12.sp, color: AppColors.textSecondary),
+          ),
+          const Spacer(),
+          Text(
+            temp,
+            style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: AppColors.coolingText),
+          ),
+          SizedBox(width: 12.w),
+          Text(
+            status,
+            style: TextStyle(fontSize: 12.sp, color: AppColors.clinicalEmerald, fontWeight: FontWeight.bold),
           ),
         ],
       ),

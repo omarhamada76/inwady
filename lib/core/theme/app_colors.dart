@@ -6,6 +6,13 @@ class AppColors {
   static const Color accent = Color(0xFF4DA6FF);
   static const Color background = Color(0xFFF4F8FC);
   
+  // Clinical & Pharmacy Special Accents
+  static const Color clinicalEmerald = Color(0xFF0D9488); // Deep medical teal/emerald
+  static const Color clinicalMint = Color(0xFFCCFBF1);    // Soft mint background
+  static const Color coolingBlue = Color(0xFF38BDF8);     // Icy active blue for cold chain
+  static const Color coolingIce = Color(0xFFE0F2FE);      // Light blue cold chain container background
+  static const Color coolingText = Color(0xFF0369A1);     // Cold blue text
+  
   static const Color glassSurface = Color(0xB2FFFFFF); // 0.7 opacity
   static const Color glassBorder = Color(0x4DFFFFFF);  // 0.3 opacity
   

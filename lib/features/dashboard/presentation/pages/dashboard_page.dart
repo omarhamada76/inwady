@@ -12,6 +12,9 @@ import '../../../../core/widgets/bento_card.dart';
 import '../../../../core/widgets/animated_column.dart';
 import '../widgets/modern_progress_card.dart';
 import '../../../../features/pharmacy/presentation/pages/pharmacy_offers_page.dart';
+import 'injection_site_page.dart';
+import 'package:inwady/features/progress/presentation/pages/titration_schedule_page.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -60,6 +63,8 @@ class _DashboardPageState extends State<DashboardPage> with SingleTickerProvider
                       child: AnimatedColumn(
                         children: [
                           _buildHeader(state),
+                          sPoint(height: 24.h),
+                          _buildRefillBanner(context),
                           sPoint(height: 32.h),
                           ModernProgressCard(
                             progress: state.progressPercentage,
@@ -73,6 +78,8 @@ class _DashboardPageState extends State<DashboardPage> with SingleTickerProvider
                               );
                             },
                           ),
+                          sPoint(height: 32.h),
+                          _buildClinicalBento(context),
                           sPoint(height: 32.h),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -498,6 +505,7 @@ class _DashboardPageState extends State<DashboardPage> with SingleTickerProvider
 
   Widget _buildFeaturedAction(BuildContext context) {
     return BentoCard(
+      onTap: _launchWhatsApp,
       child: Container(
         padding: EdgeInsets.all(20.w),
         decoration: BoxDecoration(
@@ -585,5 +593,282 @@ class _DashboardPageState extends State<DashboardPage> with SingleTickerProvider
         ],
       ),
     );
+  }
+
+  Widget _buildRefillBanner(BuildContext context) {
+    return BentoCard(
+      padding: EdgeInsets.zero,
+      color: AppColors.clinicalMint,
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const PharmacyOffersPage()),
+        );
+      },
+      child: Container(
+        padding: EdgeInsets.all(20.w),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(32.r),
+          border: Border.all(color: AppColors.clinicalEmerald.withValues(alpha: 0.2), width: 1.5),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: EdgeInsets.all(8.w),
+                  decoration: BoxDecoration(
+                    color: AppColors.clinicalEmerald.withValues(alpha: 0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    LucideIcons.alertTriangle,
+                    color: AppColors.clinicalEmerald,
+                    size: 20.sp,
+                  ),
+                ),
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "تنبيه إعادة التعبئة (اليوم ٢١)",
+                        style: TextStyle(
+                          color: AppColors.clinicalEmerald,
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      Text(
+                        "متبقي لديك حقنة واحدة فقط في العلبة الحالية",
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Text(
+                    "جرعة واحدة متبقية",
+                    style: TextStyle(
+                      color: Colors.red,
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              "اطلب عبوتك القادمة الآن لتصلك مبردة ومحمية ومباشرة قبل موعد جرعتك القادمة لتجنب انقطاع العلاج.",
+              style: TextStyle(
+                color: AppColors.textPrimary.withValues(alpha: 0.8),
+                fontSize: 12.sp,
+                height: 1.45,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+            SizedBox(height: 16.h),
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    height: 44.h,
+                    decoration: BoxDecoration(
+                      color: AppColors.clinicalEmerald,
+                      borderRadius: BorderRadius.circular(14.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.clinicalEmerald.withValues(alpha: 0.2),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Center(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(LucideIcons.shoppingCart, color: Colors.white, size: 16.sp),
+                          SizedBox(width: 8.w),
+                          Text(
+                            "طلب إعادة التعبئة الآن",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 13.sp,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildClinicalBento(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "البرنامج الطبي الذكي",
+          style: TextStyle(
+            color: AppColors.textPrimary,
+            fontSize: 18.sp,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        Row(
+          children: [
+            Expanded(
+              child: BentoCard(
+                padding: EdgeInsets.all(16.w),
+                color: Colors.white,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const InjectionSitePage()),
+                  );
+                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(10.w),
+                      decoration: BoxDecoration(
+                        color: AppColors.clinicalEmerald.withValues(alpha: 0.1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        LucideIcons.activity,
+                        color: AppColors.clinicalEmerald,
+                        size: 22.sp,
+                      ),
+                    ),
+                    SizedBox(height: 16.h),
+                    Text(
+                      "تدوير الحقن",
+                      style: TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      "الموقع التالي: الفخذ الأيسر",
+                      style: TextStyle(
+                        color: AppColors.clinicalEmerald,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      "امتصاص أبطأ ويقلل الغثيان",
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(width: 16.w),
+            Expanded(
+              child: BentoCard(
+                padding: EdgeInsets.all(16.w),
+                color: Colors.white,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const TitrationSchedulePage()),
+                  );
+                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(10.w),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.1),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        LucideIcons.trendingUp,
+                        color: AppColors.primary,
+                        size: 22.sp,
+                      ),
+                    ),
+                    SizedBox(height: 16.h),
+                    Text(
+                      "خطة الجرعات",
+                      style: TextStyle(
+                        color: AppColors.textPrimary,
+                        fontSize: 15.sp,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      "مونجارو ٥ ملجم",
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    Text(
+                      "الأسابيع ٥ - ٨ (نشط حالياً)",
+                      style: TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 10.sp,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Future<void> _launchWhatsApp() async {
+    const phoneNumber = "+966555555555"; // Pharmacy WhatsApp number
+    const message = "مرحباً، أحتاج إلى مساعدة من الصيدلي بخصوص برنامجي العلاجي للأعراض والجرعات.";
+    final url = Uri.parse("whatsapp://send?phone=$phoneNumber&text=${Uri.encodeComponent(message)}");
+    
+    if (await canLaunchUrl(url)) {
+      await launchUrl(url);
+    } else {
+      final webUrl = Uri.parse("https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}");
+      if (await canLaunchUrl(webUrl)) {
+        await launchUrl(webUrl);
+      }
+    }
   }
 }
