@@ -12,7 +12,7 @@ import '../../../../core/widgets/bento_card.dart';
 import '../../../../core/widgets/animated_column.dart';
 import '../widgets/modern_progress_card.dart';
 import '../../../../features/pharmacy/presentation/pages/pharmacy_offers_page.dart';
-import '../../../pharmacy/presentation/widgets/pharmacy_offers_drawer.dart';
+import '../widgets/app_navigation_drawer.dart';
 import 'injection_site_page.dart';
 import 'package:inwady/features/progress/presentation/pages/titration_schedule_page.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -50,7 +50,7 @@ class _DashboardPageState extends State<DashboardPage> with SingleTickerProvider
       child: Scaffold(
         key: _scaffoldKey,
         backgroundColor: const Color(0xFFF8F9FB),
-        endDrawer: const PharmacyOffersDrawer(),
+        endDrawer: const AppNavigationDrawer(),
         body: Stack(
           children: [
             _buildMorphingBackground(),
