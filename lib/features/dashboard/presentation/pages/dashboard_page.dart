@@ -12,6 +12,7 @@ import '../../../../core/widgets/bento_card.dart';
 import '../../../../core/widgets/animated_column.dart';
 import '../widgets/modern_progress_card.dart';
 import '../../../../features/pharmacy/presentation/pages/pharmacy_offers_page.dart';
+import '../../../pharmacy/presentation/widgets/pharmacy_offers_drawer.dart';
 import 'injection_site_page.dart';
 import 'package:inwady/features/progress/presentation/pages/titration_schedule_page.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -25,6 +26,7 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage> with SingleTickerProviderStateMixin {
   late AnimationController _auroraController;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -46,7 +48,9 @@ class _DashboardPageState extends State<DashboardPage> with SingleTickerProvider
     return BlocProvider(
       create: (context) => DashboardBloc()..add(LoadDashboardEvent()),
       child: Scaffold(
+        key: _scaffoldKey,
         backgroundColor: const Color(0xFFF8F9FB),
+        endDrawer: const PharmacyOffersDrawer(),
         body: Stack(
           children: [
             _buildMorphingBackground(),
@@ -189,10 +193,7 @@ class _DashboardPageState extends State<DashboardPage> with SingleTickerProvider
         ),
         GestureDetector(
           onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const PharmacyOffersPage()),
-            );
+            _scaffoldKey.currentState?.openEndDrawer();
           },
           child: Container(
             padding: EdgeInsets.all(12.w),
@@ -203,7 +204,7 @@ class _DashboardPageState extends State<DashboardPage> with SingleTickerProvider
             ),
             child: Stack(
               children: [
-                Icon(Icons.notifications_none, color: AppColors.textPrimary, size: 24.sp),
+                Icon(LucideIcons.menu, color: AppColors.textPrimary, size: 24.sp),
                 Positioned(
                   right: 0,
                   top: 0,
