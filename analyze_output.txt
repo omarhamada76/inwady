@@ -1,0 +1,25 @@
+Analyzing inwady...                                             
+
+   info • 'scale' is deprecated and shouldn't be used. Use scaleByVector3, scaleByVector4, or scaleByDouble instead • lib/core/widgets/bento_card.dart:92:19 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/core/widgets/bento_card.dart:103:43 • deprecated_member_use
+   info • The variable name 'SPoint' isn't a lowerCamelCase identifier • lib/features/dashboard/presentation/pages/dashboard_page.dart:80:10 • non_constant_identifier_names
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:96:41 • deprecated_member_use
+  error • The getter 'textDark' isn't defined for the type 'AppColors' • lib/features/dashboard/presentation/pages/dashboard_page.dart:119:49 • undefined_getter
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:129:45 • deprecated_member_use
+  error • The getter 'textDark' isn't defined for the type 'AppColors' • lib/features/dashboard/presentation/pages/dashboard_page.dart:132:66 • undefined_getter
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:160:58 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:171:50 • deprecated_member_use
+  error • The named parameter 'label' is required, but there's no corresponding argument • lib/features/dashboard/presentation/pages/dashboard_page.dart:193:24 • missing_required_argument
+  error • The named parameter 'size' is required, but there's no corresponding argument • lib/features/dashboard/presentation/pages/dashboard_page.dart:193:24 • missing_required_argument
+  error • The named parameter 'subLabel' is required, but there's no corresponding argument • lib/features/dashboard/presentation/pages/dashboard_page.dart:193:24 • missing_required_argument
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:275:43 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:283:54 • deprecated_member_use
+  error • The getter 'textDark' isn't defined for the type 'AppColors' • lib/features/dashboard/presentation/pages/dashboard_page.dart:289:59 • undefined_getter
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:309:54 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:325:58 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/pages/dashboard_page.dart:332:61 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/widgets/intricate_gauge.dart:52:41 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/widgets/intricate_gauge.dart:84:30 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/widgets/intricate_gauge.dart:100:45 • deprecated_member_use
+   info • 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss • lib/features/dashboard/presentation/widgets/intricate_gauge.dart:116:30 • deprecated_member_use
+
